@@ -1,0 +1,28 @@
+name: nextjs_prisma_db
+
+services:
+  # Postgres
+  pg:
+    image: postgres:15-alpine
+    ports:
+      - '${DB_PORT}:5432'
+    volumes:
+      - ./volumes/databases/pg/data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+
+  # PgAdmin
+  pg-admin:
+    image: dpage/pgadmin4:6
+    ports:
+      - '${PGADMIN_PORT}:5050'
+    volumes:
+      - ./volumes/databases/pgadmin:/var/lib/pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+      PGADMIN_LISTEN_PORT: 5050
+    depends_on:
+      - pg
